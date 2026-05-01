@@ -30,4 +30,18 @@ PyTorch experiments with Vision Foundation Models (DINOv2).
     outputs/        experiment runs (gitignored)
 
 ## Results
-TBD - updated after experiments
+
+### CIFAR-10 Linear Probing
+- Backbone: DINOv2 ViT-B/14 (frozen, 86.6M params)
+- Head: nn.Linear(768, 10) (7.69K trainable params)
+- Optimizer: AdamW, lr=1e-3, cosine schedule, 20 epochs
+- AMP enabled
+
+| Epoch | train_loss | val_acc |
+|-------|-----------:|--------:|
+| 1     | 0.1069     | 0.9804  |
+| 3     | 0.0470     | 0.9814  (best) |
+| 7     | 0.0347     | 0.9806  |
+
+Best validation accuracy: **98.14%** at epoch 3.
+Training saturated quickly — typical for strong VFM backbones on CIFAR-10.
