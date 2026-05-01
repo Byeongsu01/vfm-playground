@@ -1,0 +1,30 @@
+# VFM Playground - Default Configuration
+
+model:
+  name: dinov2_vitb14        # ViT-S/B/L/g 중 선택
+  pretrained: true
+  freeze_backbone: true      # linear probing은 true
+
+data:
+  name: cifar10              # 첫 실험용
+  root: ./data/processed
+  image_size: 224            # DINOv2는 14의 배수 필수
+  batch_size: 64
+  num_workers: 4
+
+training:
+  epochs: 20
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  scheduler: cosine
+  warmup_epochs: 1
+  device: cuda
+  seed: 42
+  amp: true                  # mixed precision (RTX 4060 권장)
+
+logging:
+  output_dir: ./outputs/runs
+  experiment_name: dinov2_b_linear_cifar10
+  log_interval: 10
+  save_best: true
